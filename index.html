@@ -24,6 +24,7 @@ section{padding:5rem 1.5rem;max-width:960px;margin:0 auto}
 nav{display:flex;justify-content:space-between;align-items:center;max-width:960px;margin:0 auto;padding:1.25rem 1.5rem;text-transform:uppercase;letter-spacing:.08em}
 nav a{color:var(--fg);text-decoration:none;margin-left:1.25rem}
 nav a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:3px}
+@media (max-width:520px){nav{font-size:1rem;letter-spacing:.04em;padding:1rem}nav a{margin-left:.75rem}}
 .hero{text-align:center;padding-top:3rem}
 .hero h1{font-size:clamp(4rem,17vw,9rem);line-height:.95}
 .rule{display:flex;align-items:center;justify-content:center;gap:.6rem;margin:1rem auto;width:clamp(8.8rem,37vw,19.8rem);color:var(--fg)}
@@ -71,13 +72,27 @@ p sup.tm,footer sup.tm{font-size:.6em}
 .watch .intro{color:var(--mute);max-width:34rem;margin:1rem auto 0}
 .video{position:relative;aspect-ratio:16/9;max-width:800px;margin:2rem auto 0;border-radius:28px;overflow:hidden;background:var(--soft)}
 .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.app{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:3rem}
+.app-text{max-width:28rem}
+.app-text p{color:var(--mute);margin:1rem 0 1.5rem}
+.badge{display:inline-block;border:2px solid var(--fg);border-radius:999px;padding:.1rem .9rem;font-size:1rem;text-transform:uppercase;letter-spacing:.1em;margin-bottom:1rem}
+.stores{display:flex;flex-wrap:wrap;gap:.75rem}
+.store{display:inline-flex;flex-direction:column;align-items:flex-start;border:2px solid var(--fg);border-radius:16px;padding:.45rem 1.2rem;line-height:1.2;opacity:.55;cursor:not-allowed}
+.store small{font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:var(--mute)}
+.phone{position:relative;width:190px;height:380px;border:4px solid var(--fg);border-radius:36px;background:var(--bg);flex:none}
+.phone .notch{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:60px;height:8px;border-radius:8px;background:var(--fg)}
+.phone .screen{position:absolute;inset:34px 14px 18px;border-radius:22px;background:var(--soft);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:1.2rem 0 1.4rem;text-transform:uppercase;letter-spacing:.1em}
+.phone .screen span{font-size:.95rem;color:var(--mute)}
+.mini-orb{width:60px;height:60px;border-radius:50%;background:var(--fg);animation:mini 10s ease-in-out infinite}
+@keyframes mini{0%,100%{transform:scale(1)}40%{transform:scale(1.7)}}
+@media (prefers-reduced-motion:reduce){.mini-orb{animation:none}}
 @media (prefers-reduced-motion:reduce){.orb{transition:none}}
 </style>
 </head>
 <body>
 <nav>
   <strong>SFB</strong>
-  <div><a href="#about">About</a><a href="#method">Method</a><a href="#breathe">Breathe</a></div>
+  <div><a href="#about">About</a><a href="#method">Method</a><a href="#breathe">Breathe</a><a href="#app">App</a></div>
 </nav>
 
 <section class="hero">
@@ -128,6 +143,26 @@ p sup.tm,footer sup.tm{font-size:.6em}
     <p style="color:var(--mute)">Follow the circle: breathe in as it grows, out as it softens. If it feels forced, let the circle go and let your breath find its own rhythm. One breath is enough.</p>
     <div class="orb-box"><div class="orb" id="orb"><span id="label">Ready</span></div></div>
     <button class="btn" id="toggle">Begin</button>
+  </div>
+</section>
+
+<section id="app" class="app">
+  <div class="phone" aria-hidden="true">
+    <div class="notch"></div>
+    <div class="screen">
+      <strong>SFB</strong>
+      <div class="mini-orb"></div>
+      <span>Breathe in</span>
+    </div>
+  </div>
+  <div class="app-text">
+    <span class="badge">Coming soon</span>
+    <h2>Take a breath, anywhere</h2>
+    <p>We’re turning Stop Feel Breathe into a mobile app: short guided practices for stopping, feeling and breathing, right in your pocket. For the moments you need them most.</p>
+    <div class="stores">
+      <span class="store" aria-disabled="true">App Store <small>coming soon</small></span>
+      <span class="store" aria-disabled="true">Google Play <small>coming soon</small></span>
+    </div>
   </div>
 </section>
 
