@@ -1,0 +1,547 @@
+/* Stop Feel Breathe V2.7 */
+
+:root {
+  color-scheme: light;
+  --pine: #12302a;
+  --moss: #47605a;
+  --white: #ffffff;
+  --forest: #1d4438;
+  --lake: #2c6270;
+  --mist: #d6e4e0;
+  --line: #d5e0dc;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: #fff;
+}
+a {
+  color: inherit;
+}
+a:hover {
+  opacity: .75;
+}
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid #7fc4d1;
+  outline-offset: 4px;
+}
+.slot {
+  position: relative;
+  overflow: hidden;
+}
+.photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/* ---------- Page ---------- */
+.page {
+  font-family: Figtree, system-ui, sans-serif;
+  color: var(--pine);
+  background: var(--white);
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+/* ---------- Opening ---------- */
+.hero {
+  position: relative;
+  min-height: 900px;
+  box-sizing: border-box;
+  background: #2f5f60;
+  color: var(--white);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 64px;
+  padding: 28px clamp(20px, 4.5vw, 64px) clamp(32px, 4vw, 56px);
+  overflow: hidden;
+}
+.background {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.hero-shade {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(8,48,54,0.24);
+}
+.nav {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px 32px;
+  font-weight: 500;
+  font-size: 17px;
+}
+.nav-logo {
+  text-decoration: none;
+  font-weight: 600;
+  padding: 10px 0;
+}
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 28px;
+}
+.nav-link {
+  text-decoration: none;
+  padding: 10px 0;
+}
+.hero-content {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 36px 48px;
+}
+.hero-title {
+  margin: 0;
+  font-weight: 500;
+  font-size: clamp(76px, 14.5vw, 208px);
+  line-height: 0.88;
+  letter-spacing: -0.045em;
+}
+.hero-side {
+  flex: 0 1 340px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+.hero-text {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.5;
+  font-weight: 500;
+}
+.button-link {
+  display: inline-block;
+  background: var(--white);
+  color: var(--pine);
+  text-decoration: none;
+  font-weight: 600;
+  padding: 14px 28px;
+  border-radius: 999px;
+}
+
+/* ---------- Intro ---------- */
+.intro {
+  max-width: 1440px;
+  box-sizing: border-box;
+  margin: 0 auto;
+  padding: clamp(88px, 13vw, 184px) clamp(20px, 4.5vw, 64px);
+}
+.intro-text {
+  margin: 0;
+  max-width: 1060px;
+  font-size: clamp(32px, 4.6vw, 64px);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  font-weight: 500;
+  text-wrap: balance;
+}
+
+/* ---------- What healed me ---------- */
+.story {
+  max-width: 1440px;
+  box-sizing: border-box;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 4.5vw, 64px) clamp(88px, 12vw, 168px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 56px clamp(40px, 8vw, 120px);
+}
+.story-photo {
+  flex: 1 1 320px;
+  width: 100%;
+  max-width: 520px;
+  height: clamp(420px, 45vw, 640px);
+  border-radius: 6px;
+  background: var(--mist);
+  color: var(--pine);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.story-content {
+  flex: 1 1 340px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.story-title {
+  margin: 0;
+  font-weight: 500;
+  font-size: clamp(38px, 4.4vw, 60px);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+.story-text {
+  margin: 0;
+  font-size: 20px;
+  color: var(--moss);
+}
+.story-quote {
+  margin: 24px 0 0;
+  font-size: 26px;
+  line-height: 1.35;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+.story-source {
+  margin: 0;
+  color: var(--moss);
+}
+.story-link {
+  align-self: flex-start;
+  font-weight: 600;
+  padding: 10px 0;
+  text-underline-offset: 6px;
+}
+
+/* ---------- The method ---------- */
+.method {
+  position: relative;
+  background: var(--forest);
+  color: var(--white);
+  overflow: hidden;
+}
+.method-background {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1);
+}
+.method-shade {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(14,50,40,0.34);
+}
+.method-content {
+  position: relative;
+  max-width: 1440px;
+  box-sizing: border-box;
+  margin: 0 auto;
+  padding: clamp(80px, 10vw, 144px) clamp(20px, 4.5vw, 64px);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(64px, 9vw, 128px);
+}
+.method-title {
+  margin: 0;
+  font-weight: 500;
+  font-size: 24px;
+  line-height: 1.3;
+}
+.step {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px 48px;
+  align-items: baseline;
+}
+.step-name {
+  margin: 0;
+  flex: 1 1 480px;
+  font-weight: 500;
+  font-size: clamp(72px, 11vw, 160px);
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+}
+.step-text {
+  margin: 0;
+  flex: 1 1 320px;
+  max-width: 520px;
+  font-size: 20px;
+  line-height: 1.55;
+}
+.method-closing {
+  margin: 0;
+  max-width: 960px;
+  font-size: clamp(28px, 3.4vw, 46px);
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  font-weight: 500;
+}
+
+/* ---------- A day of enjoying the present moment ---------- */
+.day {
+  max-width: 1440px;
+  box-sizing: border-box;
+  margin: 0 auto;
+  padding: clamp(88px, 12vw, 168px) clamp(20px, 4.5vw, 64px);
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+.day-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px 48px;
+}
+.day-title {
+  margin: 0;
+  flex: 1 1 420px;
+  max-width: 640px;
+  font-weight: 500;
+  font-size: clamp(38px, 5vw, 68px);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+}
+.day-text {
+  margin: 0;
+  flex: 0 1 380px;
+  color: var(--moss);
+}
+.day-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 48px 24px;
+}
+.day-card-wide {
+  margin: 0;
+  flex: 1.7 1 340px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.photo-walking {
+  width: 100%;
+  height: clamp(340px, 37.5vw, 540px);
+  border-radius: 6px;
+  background: #cfdfd6;
+  color: var(--pine);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.card-title {
+  margin: 0;
+  font-size: 26px;
+  line-height: 1.25;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+.card-text {
+  margin: 6px 0 0;
+  color: var(--moss);
+}
+.day-card {
+  margin: 0;
+  flex: 1 1 300px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.photo-sauna {
+  width: 100%;
+  height: clamp(340px, 37.5vw, 540px);
+  border-radius: 6px;
+  background: #ead9c6;
+  color: var(--pine);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.photo-family {
+  width: 100%;
+  height: clamp(340px, 37.5vw, 540px);
+  border-radius: 6px;
+  background: #dfe5cf;
+  color: var(--pine);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.photo-swimming {
+  width: 100%;
+  height: clamp(340px, 37.5vw, 540px);
+  border-radius: 6px;
+  background: #c6dfe3;
+  color: var(--pine);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---------- Breathe with us ---------- */
+.breathe {
+  position: relative;
+  min-height: 900px;
+  box-sizing: border-box;
+  background: var(--lake);
+  color: var(--white);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  padding: clamp(72px, 8vw, 112px) 20px;
+  text-align: center;
+}
+.breathe-shade {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(8,48,60,0.2);
+}
+.breathe-header {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: center;
+}
+.breathe-title {
+  margin: 0;
+  font-weight: 500;
+  font-size: clamp(38px, 5vw, 68px);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+}
+.breathe-text {
+  margin: 0;
+  max-width: 500px;
+  font-size: 20px;
+  line-height: 1.5;
+}
+.orb-box {
+  position: relative;
+  width: 320px;
+  height: 320px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.orb {
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  border: 2px solid var(--white);
+  box-sizing: border-box;
+  background: rgba(255,255,255,0.12);
+  transform: scale(0.55);
+}
+.orb-label {
+  position: relative;
+  font-size: 28px;
+  font-weight: 500;
+}
+.button {
+  position: relative;
+  font: inherit;
+  font-weight: 600;
+  background: var(--white);
+  color: var(--pine);
+  border: 0;
+  padding: 14px 36px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+/* ---------- App ---------- */
+.app {
+  max-width: 1440px;
+  box-sizing: border-box;
+  margin: 0 auto;
+  padding: clamp(88px, 11vw, 152px) clamp(20px, 4.5vw, 64px);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 28px 64px;
+}
+.app-title {
+  margin: 0;
+  flex: 1 1 420px;
+  max-width: 680px;
+  font-weight: 500;
+  font-size: clamp(38px, 5vw, 68px);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+}
+.app-content {
+  flex: 0 1 440px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.stores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 8px;
+}
+.store {
+  flex: 1 1 140px;
+  box-sizing: border-box;
+  border: 1.5px solid var(--pine);
+  border-radius: 999px;
+  padding: 11px 16px 12px;
+  text-align: center;
+  line-height: 1.25;
+}
+.store-note {
+  display: block;
+  font-size: 14px;
+  color: var(--moss);
+}
+.store-name {
+  display: block;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  border-top: 1px solid var(--line);
+  padding: 36px clamp(20px, 4.5vw, 64px) 48px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 32px;
+}
+.footer-name {
+  font-weight: 600;
+}
+.footer-tagline {
+  color: var(--moss);
+}
